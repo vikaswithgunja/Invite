@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -11,8 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <style>
     :root {
@@ -32,7 +32,9 @@
       --shadow-gold: 0 10px 28px rgba(200, 157, 84, 0.24);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -56,12 +58,16 @@
 
     /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.08ms !important;
         scroll-behavior: auto !important;
       }
+
       #petals-canvas {
         display: none !important;
       }
@@ -249,8 +255,17 @@
     }
 
     @keyframes pulseHint {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230, 201, 140, 0.35); }
-      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(230, 201, 140, 0); }
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(230, 201, 140, 0.35);
+      }
+
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 10px rgba(230, 201, 140, 0);
+      }
     }
 
     /* =========================================================
@@ -344,7 +359,9 @@
     }
 
     @keyframes blinkCaret {
-      50% { border-color: transparent; }
+      50% {
+        border-color: transparent;
+      }
     }
 
     .parents-line {
@@ -408,8 +425,15 @@
     }
 
     @keyframes bounceScroll {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(6px);
+      }
     }
 
     /* =========================================================
@@ -464,7 +488,8 @@
       border-right: 1px solid rgba(200, 157, 84, 0.45);
       box-shadow: inset 0 8px 14px rgba(59, 13, 29, 0.06), var(--shadow-soft);
       overflow: hidden;
-      height: 68px; /* initial compact pull state */
+      height: 68px;
+      /* initial compact pull state */
       transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
@@ -569,12 +594,10 @@
       width: 22px;
       height: 30px;
       border-radius: 2px 2px 10px 10px;
-      background: repeating-linear-gradient(
-        90deg,
-        #C89D54 0px,
-        #E6C98C 2px,
-        #9B7332 4px
-      );
+      background: repeating-linear-gradient(90deg,
+          #C89D54 0px,
+          #E6C98C 2px,
+          #9B7332 4px);
       box-shadow: 0 4px 10px rgba(59, 13, 29, 0.2);
     }
 
@@ -824,8 +847,13 @@
     }
 
     @keyframes slowKenBurns {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.09); }
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.09);
+      }
     }
 
     .handwritten-caption {
@@ -1155,6 +1183,7 @@
     }
   </style>
 </head>
+
 <body>
   <!-- Continuous slow drifting rose petals -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
@@ -1169,11 +1198,11 @@
           <!-- Kalash motif -->
           <div class="motif-wrap">
             <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <circle cx="24" cy="11" r="4.5" stroke="#E6C98C" stroke-width="1.5"/>
-              <path d="M17 18C17 15 31 15 31 18L29 22H19L17 18Z" stroke="#E6C98C" stroke-width="1.5"/>
-              <path d="M15 22C10 25 10 35 17 39H31C38 35 38 25 33 22H15Z" stroke="#E6C98C" stroke-width="1.6"/>
-              <path d="M13 39H35" stroke="#E6C98C" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M19 29C22 27 26 27 29 29" stroke="#C89D54" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="24" cy="11" r="4.5" stroke="#E6C98C" stroke-width="1.5" />
+              <path d="M17 18C17 15 31 15 31 18L29 22H19L17 18Z" stroke="#E6C98C" stroke-width="1.5" />
+              <path d="M15 22C10 25 10 35 17 39H31C38 35 38 25 33 22H15Z" stroke="#E6C98C" stroke-width="1.6" />
+              <path d="M13 39H35" stroke="#E6C98C" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M19 29C22 27 26 27 29 29" stroke="#C89D54" stroke-width="1.2" stroke-linecap="round" />
             </svg>
           </div>
           <span class="label-caps" style="color: var(--gold-light);">Sacred Union</span>
@@ -1201,10 +1230,10 @@
         <!-- Lotus motif above names -->
         <div class="motif-wrap">
           <svg width="54" height="36" viewBox="0 0 60 40" fill="none" aria-hidden="true">
-            <path d="M30 8C25 16 25 26 30 33C35 26 35 16 30 8Z" stroke="#9B7332" stroke-width="1.5"/>
-            <path d="M30 33C21 29 14 21 12 12C20 14 26 21 30 33Z" stroke="#C89D54" stroke-width="1.4"/>
-            <path d="M30 33C39 29 46 21 48 12C40 14 34 21 30 33Z" stroke="#C89D54" stroke-width="1.4"/>
-            <path d="M10 34H50" stroke="#9B7332" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M30 8C25 16 25 26 30 33C35 26 35 16 30 8Z" stroke="#9B7332" stroke-width="1.5" />
+            <path d="M30 33C21 29 14 21 12 12C20 14 26 21 30 33Z" stroke="#C89D54" stroke-width="1.4" />
+            <path d="M30 33C39 29 46 21 48 12C40 14 34 21 30 33Z" stroke="#C89D54" stroke-width="1.4" />
+            <path d="M10 34H50" stroke="#9B7332" stroke-width="1.2" stroke-linecap="round" />
           </svg>
         </div>
 
@@ -1232,7 +1261,7 @@
       <div class="scroll-hint" aria-hidden="true">
         <span>Scroll</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M6 9l6 6 6-6"/>
+          <path d="M6 9l6 6 6-6" />
         </svg>
       </div>
     </section>
@@ -1271,7 +1300,8 @@
           <span class="rod-knob"></span>
         </div>
 
-        <div class="tassel-handle" id="tasselHandle" role="button" tabindex="0" aria-label="Pull tassel down to reveal wedding date">
+        <div class="tassel-handle" id="tasselHandle" role="button" tabindex="0"
+          aria-label="Pull tassel down to reveal wedding date">
           <div class="tassel-cord"></div>
           <div class="tassel-cap"></div>
           <div class="tassel-fringe"></div>
@@ -1300,13 +1330,9 @@
       </div>
 
       <!-- Replace dates & details with actual wedding timestamp -->
-      <a
-        id="googleCalLink"
-        class="btn-gold-outline"
+      <a id="googleCalLink" class="btn-gold-outline"
         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Vikas+%26+Gunja&dates=20270118T163000Z/20270118T203000Z&details=Pheras+at+10%3A00+PM+IST&location=Dumera"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+        target="_blank" rel="noopener noreferrer">
         <span>Add to Calendar</span>
       </a>
     </section>
@@ -1327,8 +1353,8 @@
             <div class="fest-icon-badge" style="color: #7D5A1E;">
               <!-- Lamp / Diya icon -->
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 3c2 2.5 2 5 0 7-2-2-2-4.5 0-7z"/>
-                <path d="M4 14h16a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/>
+                <path d="M12 3c2 2.5 2 5 0 7-2-2-2-4.5 0-7z" />
+                <path d="M4 14h16a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" />
               </svg>
             </div>
             <h3 class="fest-name" style="color: #4A330D;">Matkor</h3>
@@ -1358,8 +1384,9 @@
             <div class="fest-icon-badge" style="color: #8A5A00;">
               <!-- Sun / Haldi bowl icon -->
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
             </div>
             <h3 class="fest-name" style="color: #5C3B00;">Haldi</h3>
@@ -1389,8 +1416,8 @@
             <div class="fest-icon-badge" style="color: #1F5C34;">
               <!-- Leaf icon -->
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
               </svg>
             </div>
             <h3 class="fest-name" style="color: #164426;">Mehendi</h3>
@@ -1451,8 +1478,8 @@
             <div class="fest-icon-badge" style="color: #7A1220;">
               <!-- Sacred flame / heart ring icon -->
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="8"/>
-                <circle cx="12" cy="12" r="3.5" stroke="#9B7332"/>
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3.5" stroke="#9B7332" />
               </svg>
             </div>
             <h3 class="fest-name" style="color: #560914;">Baraat &amp; Pheras</h3>
@@ -1493,20 +1520,14 @@
       <div class="story-track" id="storyTrack">
         <div class="story-slide">
           <div class="arch-photo-frame">
-            <img
-              src="./togethor.webp"
-              alt="Our Story memory one"
-            />
+            <img src="./togethor.webp" alt="Our Story memory one" />
           </div>
           <p class="handwritten-caption">How look togethor</p>
         </div>
 
         <div class="story-slide">
           <div class="arch-photo-frame">
-            <img
-              src="./FirstMeet.jpg"
-              alt="Our Story memory two"
-            />
+            <img src="./FirstMeet.jpg" alt="Our Story memory two" />
           </div>
           <p class="handwritten-caption">First Meet</p>
         </div>
@@ -1530,11 +1551,12 @@
       <div class="reception-card">
         <div class="reception-inner">
           <!-- Champagne glass line icon -->
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E6C98C" stroke-width="1.6" aria-hidden="true">
-            <path d="M8 2h8l-1.5 7.5a3.5 3.5 0 0 1-5 0L8 2z"/>
-            <path d="M12 12.5V21"/>
-            <path d="M8 21h8"/>
-            <path d="M9.2 6h5.6"/>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E6C98C" stroke-width="1.6"
+            aria-hidden="true">
+            <path d="M8 2h8l-1.5 7.5a3.5 3.5 0 0 1-5 0L8 2z" />
+            <path d="M12 12.5V21" />
+            <path d="M8 21h8" />
+            <path d="M9.2 6h5.6" />
           </svg>
           <div class="label-caps" style="color: var(--gold-light); margin-top: 8px;">Evening Toast</div>
           <h2 class="reception-title">Reception</h2>
@@ -1559,31 +1581,27 @@
         <!-- Stylised illustrated map with dashed route to pin -->
         <div class="illustrated-map">
           <svg viewBox="0 0 360 196" width="100%" height="100%" aria-label="Stylised venue route map">
-            <rect width="360" height="196" fill="#F9ECEF"/>
+            <rect width="360" height="196" fill="#F9ECEF" />
             <!-- Soft blocks -->
-            <rect x="20" y="22" width="84" height="52" rx="8" fill="#F1D6DE"/>
-            <rect x="122" y="24" width="96" height="46" rx="8" fill="#F5E1E7"/>
-            <rect x="236" y="18" width="102" height="62" rx="8" fill="#EBD0D9"/>
-            <rect x="24" y="106" width="112" height="66" rx="8" fill="#F5E1E7"/>
-            <rect x="156" y="112" width="178" height="60" rx="8" fill="#F0D4DD"/>
+            <rect x="20" y="22" width="84" height="52" rx="8" fill="#F1D6DE" />
+            <rect x="122" y="24" width="96" height="46" rx="8" fill="#F5E1E7" />
+            <rect x="236" y="18" width="102" height="62" rx="8" fill="#EBD0D9" />
+            <rect x="24" y="106" width="112" height="66" rx="8" fill="#F5E1E7" />
+            <rect x="156" y="112" width="178" height="60" rx="8" fill="#F0D4DD" />
             <!-- Roads -->
-            <path d="M0 92 H360" stroke="#FFFFFF" stroke-width="8"/>
-            <path d="M112 0 V196" stroke="#FFFFFF" stroke-width="7"/>
-            <path d="M228 0 V196" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M0 92 H360" stroke="#FFFFFF" stroke-width="8" />
+            <path d="M112 0 V196" stroke="#FFFFFF" stroke-width="7" />
+            <path d="M228 0 V196" stroke="#FFFFFF" stroke-width="6" />
             <!-- Dashed route -->
-            <path
-              d="M42 158 C 85 158, 92 92, 148 92 C 204 92, 210 54, 268 54"
-              fill="none"
-              stroke="#3B0D1D"
-              stroke-width="2.5"
-              stroke-dasharray="6 5"
-            />
+            <path d="M42 158 C 85 158, 92 92, 148 92 C 204 92, 210 54, 268 54" fill="none" stroke="#3B0D1D"
+              stroke-width="2.5" stroke-dasharray="6 5" />
             <!-- Start dot -->
-            <circle cx="42" cy="158" r="6" fill="#C89D54" stroke="#3B0D1D" stroke-width="2"/>
+            <circle cx="42" cy="158" r="6" fill="#C89D54" stroke="#3B0D1D" stroke-width="2" />
             <!-- Destination pin -->
             <g transform="translate(268, 54)">
-              <path d="M0 -24 C-9 -24 -15 -17 -15 -8 C-15 3 0 14 0 14 C0 14 15 3 15 -8 C15 -17 9 -24 0 -24 Z" fill="#3B0D1D" stroke="#E6C98C" stroke-width="1.8"/>
-              <circle cx="0" cy="-9" r="4.5" fill="#E6C98C"/>
+              <path d="M0 -24 C-9 -24 -15 -17 -15 -8 C-15 3 0 14 0 14 C0 14 15 3 15 -8 C15 -17 9 -24 0 -24 Z"
+                fill="#3B0D1D" stroke="#E6C98C" stroke-width="1.8" />
+              <circle cx="0" cy="-9" r="4.5" fill="#E6C98C" />
             </g>
           </svg>
         </div>
@@ -1593,13 +1611,8 @@
 
         <div class="map-actions">
           <!-- Replace href with your Google Maps link -->
-          <a
-            id="mapsLinkAnchor"
-            class="btn-action btn-primary-wine"
-            href="https://maps.app.goo.gl/jni2gYgJwDDKaWoQ8"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a id="mapsLinkAnchor" class="btn-action btn-primary-wine" href="https://maps.app.goo.gl/jni2gYgJwDDKaWoQ8"
+            target="_blank" rel="noopener noreferrer">
             <span>Get Directions</span>
           </a>
           <button type="button" class="btn-action btn-secondary-gold" onclick="copyVenueAddress()">
@@ -1621,13 +1634,7 @@
       <form class="rsvp-card" id="rsvpForm" onsubmit="handleRsvpSubmit(event)">
         <div class="form-field">
           <label for="guestName">Your Name</label>
-          <input
-            id="guestName"
-            class="text-input"
-            type="text"
-            placeholder="Enter your full name"
-            required
-          />
+          <input id="guestName" class="text-input" type="text" placeholder="Enter your full name" required />
         </div>
 
         <div class="form-field">
@@ -1660,13 +1667,7 @@
             Thank you for your warm wishes!
           </p>
           <p id="rsvpSummaryText" style="margin: 0; font-size: 1rem; color: var(--ink-muted);"></p>
-          <a
-            id="whatsappSendLink"
-            class="wa-btn"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a id="whatsappSendLink" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
             <span>Open WhatsApp to Send</span>
           </a>
         </div>
@@ -1680,19 +1681,13 @@
   </main>
 
   <!-- Floating Music Button (bottom right, plays only after tap) -->
-  <button
-    type="button"
-    class="music-fab"
-    id="musicFab"
-    aria-pressed="false"
-    aria-label="Play gentle shehnai and sitar ambient music"
-    onclick="toggleAmbientMusic()"
-  >
+  <button type="button" class="music-fab" id="musicFab" aria-pressed="false"
+    aria-label="Play gentle shehnai and sitar ambient music" onclick="toggleAmbientMusic()">
     <!-- Music note icon -->
     <svg id="musicIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <path d="M9 18V5l12-2v13"/>
-      <circle cx="6" cy="18" r="3"/>
-      <circle cx="18" cy="16" r="3"/>
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
     </svg>
   </button>
 
@@ -1734,7 +1729,7 @@
     function initPetals() {
       if (prefersReducedMotion) return;
       resizePetalsCanvas();
-      petals = Array.from({ length: 22 }, () => createPetal(undefined, Math.random() * window.innerHeight, false));
+      petals = Array.from({length: 22}, () => createPetal(undefined, Math.random() * window.innerHeight, false));
     }
 
     function burstRosePetals(cx, cy, count = 36) {
@@ -1916,7 +1911,7 @@
       btn.className = "dot-btn" + (idx === 0 ? " active" : "");
       btn.setAttribute("aria-label", `Go to festivity ${idx + 1}`);
       btn.addEventListener("click", () => {
-        festCards[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        festCards[idx].scrollIntoView({behavior: "smooth", inline: "center", block: "nearest"});
       });
       dotsContainer.appendChild(btn);
     });
@@ -1945,7 +1940,7 @@
 
     festCarousel.addEventListener("scroll", () => {
       window.requestAnimationFrame(updateCenteredCard);
-    }, { passive: true });
+    }, {passive: true});
 
     /* =========================================================
        7. COPY ADDRESS + TOAST
@@ -1994,9 +1989,8 @@
         ? `Joyfully attending with ${guestCount === 1 ? "1 guest" : `${guestCount} guests`}.`
         : "Unable to attend, sending warm blessings.";
 
-      const replyMessage = `Namaste! RSVP for Vikas shah & Gunja's wedding:\n• Name: ${name}\n• Status: ${
-        isAttending ? `Attending (${guestCount} ${guestCount === 1 ? "guest" : "guests"})` : "Not Attending"
-      }`;
+      const replyMessage = `Namaste! RSVP for Vikas shah & Gunja's wedding:\n• Name: ${name}\n• Status: ${isAttending ? `Attending (${guestCount} ${guestCount === 1 ? "guest" : "guests"})` : "Not Attending"
+        }`;
 
       document.getElementById("rsvpSummaryText").textContent = `${name} — ${statusText}`;
       document.getElementById("whatsappSendLink").href =
@@ -2011,7 +2005,18 @@
     let audioCtx = null;
     let isPlayingMusic = false;
     let musicNodes = [];
+    let hasAutoTriggeredMusic = false;
 
+    function autoStartMusicOnce() {
+      if (hasAutoTriggeredMusic || isPlayingMusic) return;
+      hasAutoTriggeredMusic = true;
+      toggleAmbientMusic();
+    }
+
+    // Start music on the visitor's very first click, tap, or key press
+    ["pointerdown", "keydown"].forEach((eventName) => {
+      window.addEventListener(eventName, autoStartMusicOnce, {once: true, passive: true});
+    });
     function toggleAmbientMusic() {
       const btn = document.getElementById("musicFab");
       if (!isPlayingMusic) {
@@ -2050,16 +2055,16 @@
           return osc;
         });
 
-        musicNodes = [{ masterGain, oscs }];
+        musicNodes = [{masterGain, oscs}];
         isPlayingMusic = true;
         btn.setAttribute("aria-pressed", "true");
         showToast("Gentle melody playing");
       } else {
-        musicNodes.forEach(({ masterGain, oscs }) => {
+        musicNodes.forEach(({masterGain, oscs}) => {
           const now = audioCtx.currentTime;
           masterGain.gain.setValueAtTime(masterGain.gain.value || 0.05, now);
           masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-          setTimeout(() => oscs.forEach((o) => { try { o.stop(); } catch (_) {} }), 380);
+          setTimeout(() => oscs.forEach((o) => {try {o.stop();} catch (_) { } }), 380);
         });
         musicNodes = [];
         isPlayingMusic = false;
@@ -2069,4 +2074,5 @@
     }
   </script>
 </body>
+
 </html>
