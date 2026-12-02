@@ -1826,7 +1826,7 @@
   </button>
 
   <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
-
+  <audio id="ganeshAudio" src="ganesh-welcome.mp3" loop preload="auto"></audio>
   <script>
     /* =========================================================
        DRIFTING ROSE PETALS + BURST EFFECT
@@ -2153,57 +2153,22 @@
     });
     function toggleAmbientMusic() {
       const btn = document.getElementById("musicFab");
+      const audio = document.getElementById("ganeshAudio");
+
       if (!isPlayingMusic) {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-
-        // Gentle raga-inspired drone & harmonic fifth (Sa - Pa)
-        const now = audioCtx.currentTime;
-        const masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.exponentialRampToValueAtTime(0.06, now + 1.2);
-        masterGain.connect(audioCtx.destination);
-
-        const freqs = [146.83, 220.0, 293.66]; // D3, A3, D4
-        const oscs = freqs.map((f, i) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = i === 1 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(f, now);
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(680, now);
-
-          const g = audioCtx.createGain();
-          g.gain.setValueAtTime(i === 0 ? 0.5 : 0.25, now);
-
-          osc.connect(filter);
-          filter.connect(g);
-          g.connect(masterGain);
-          osc.start(now);
-          return osc;
+        audio.volume = 0.45; // Gentle background volume (0.0 to 1.0)
+        audio.play().then(() => {
+          isPlayingMusic = true;
+          btn.setAttribute("aria-pressed", "true");
+          showToast("Ganesh welcome music playing");
+        }).catch(() => {
+          showToast("Tap again to enable audio");
         });
-
-        musicNodes = [{masterGain, oscs}];
-        isPlayingMusic = true;
-        btn.setAttribute("aria-pressed", "true");
-        showToast("Gentle melody playing");
       } else {
-        musicNodes.forEach(({masterGain, oscs}) => {
-          const now = audioCtx.currentTime;
-          masterGain.gain.setValueAtTime(masterGain.gain.value || 0.05, now);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-          setTimeout(() => oscs.forEach((o) => {try {o.stop();} catch (_) { } }), 380);
-        });
-        musicNodes = [];
+        audio.pause();
         isPlayingMusic = false;
         btn.setAttribute("aria-pressed", "false");
-        showToast("Melody paused");
+        showToast("Music paused");
       }
     }
   </script>
