@@ -358,7 +358,7 @@
       min-height: 54px;
     }
 
-     .reception-kid-quote {
+    .reception-kid-quote {
       font-family: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', sans-serif;
       color: #FFD54F;
       font-size: 1.08rem;
@@ -374,6 +374,7 @@
       border: 1px solid rgba(255, 213, 79, 0.28);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
+
     .reception-kid-img {
       width: 300px;
       height: 250px;
@@ -1862,6 +1863,149 @@
       </form>
     </section>
 
+    <section id="guest-uploads" style="text-align: center; padding: 2rem 1rem;">
+      <div class="section-title-group">
+        <span class="label-caps">Memories</span>
+        <h2 class="section-title">Share Your Moments</h2>
+      </div>
+      <p>Select multiple photos or short videos at once—or add more before uploading to our album.</p>
+
+      <input type="file" id="guestFiles" accept="image/*,video/*" multiple onchange="handleFileSelection(event)"
+        style="display: none;" />
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 1rem 0;">
+        <button type="button" onclick="document.getElementById('guestFiles').click()"
+          style="padding: 10px 18px; cursor: pointer;">
+          Select Photos / Videos
+        </button>
+        <button type="button" id="clearFilesBtn" onclick="clearSelectedFiles()"
+          style="padding: 10px 14px; cursor: pointer; display: none;">
+          Clear Selection
+        </button>
+      </div>
+
+      <ul id="selectedFileList"
+        style="list-style: none; padding: 0; margin: 0.75rem auto; max-width: 420px; text-align: left; font-size: 0.9rem;">
+      </ul>
+
+      <button id="uploadBtn" type="button" onclick="uploadToDrive()" style="padding: 10px 24px; cursor: pointer;">
+        Upload All to Album
+      </button>
+      <p id="uploadStatus" style="margin-top: 0.75rem; font-size: 0.95rem;"></p>
+    </section>
+
+    <script>
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHxH0SrnDJARom2HmAxiIGP4sJQ8WOneF2GP9vSRbjtmMLZdm0z0aarLweRveUgId1RQ/exec";
+      let queuedFiles = [];
+
+      function fileKey(file) {
+        return `${file.name}__${file.size}__${file.lastModified}`;
+      }
+
+      function handleFileSelection(event) {
+        const picked = Array.from(event.target.files || []);
+        const existingKeys = new Set(queuedFiles.map(fileKey));
+
+        for (const file of picked) {
+          const key = fileKey(file);
+          if (!existingKeys.has(key)) {
+            queuedFiles.push(file);
+            existingKeys.add(key);
+          }
+        }
+
+        event.target.value = "";
+        renderFileQueue();
+      }
+
+      function removeQueuedFile(index) {
+        queuedFiles.splice(index, 1);
+        renderFileQueue();
+      }
+
+      function clearSelectedFiles() {
+        queuedFiles = [];
+        renderFileQueue();
+        document.getElementById("uploadStatus").textContent = "";
+      }
+
+      function renderFileQueue() {
+        const listEl = document.getElementById("selectedFileList");
+        const clearBtn = document.getElementById("clearFilesBtn");
+        listEl.innerHTML = "";
+
+        clearBtn.style.display = queuedFiles.length ? "inline-block" : "none";
+
+        queuedFiles.forEach((file, idx) => {
+          const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+          const li = document.createElement("li");
+          li.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-bottom: 1px solid rgba(0,0,0,0.08);";
+          li.innerHTML = `
+        <span>${idx + 1}. ${escapeHtml(file.name)} (${sizeMb} MB)</span>
+        <button type="button" onclick="removeQueuedFile(${idx})" style="margin-left: 8px; cursor: pointer;">Remove</button>
+      `;
+          listEl.appendChild(li);
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch]));
+      }
+
+      async function uploadToDrive() {
+        const status = document.getElementById("uploadStatus");
+        const btn = document.getElementById("uploadBtn");
+
+        if (!queuedFiles.length) {
+          status.textContent = "Please select one or more photos or videos first.";
+          return;
+        }
+
+        btn.disabled = true;
+        let uploaded = 0;
+        const total = queuedFiles.length;
+
+        for (let i = 0; i < total; i++) {
+          const file = queuedFiles[i];
+          status.textContent = `Uploading ${i + 1} of ${total}: ${file.name}...`;
+          try {
+            const base64 = await toBase64(file);
+            const res = await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({
+                fileName: `${Date.now()}_${i + 1}_${file.name}`,
+                mimeType: file.type,
+                base64: base64.split(",")[1]
+              })
+            });
+            const result = await res.json();
+            if (result.status === "success") uploaded++;
+          } catch (err) {
+            console.error(err);
+          }
+        }
+
+        status.textContent = `Done! ${uploaded} of ${total} file(s) added to our album.`;
+        queuedFiles = [];
+        renderFileQueue();
+        btn.disabled = false;
+      }
+
+      function toBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+        });
+      }
+    </script>
     <!-- 9. CLOSING SCRIPT -->
     <div class="closing-block">
       <p class="closing-script">With love, the shah &amp; sah families</p>
