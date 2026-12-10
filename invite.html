@@ -1256,6 +1256,25 @@
         right: 0px;
       }
     }
+
+    .guest-invite-section {
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .guest-invite-card {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      border: 1px solid rgba(184, 137, 64, 0.45);
+      border-radius: 16px;
+      background: rgba(254, 254, 254, 0.55);
+    }
+
+    .guest-invite-note {
+      margin-top: 8px;
+      line-height: 1.6;
+    }
   </style>
 </head>
 
@@ -1727,8 +1746,8 @@
         <h2 class="section-title">Spacial Invite</h2>
       </div>
 
-    <!-- Replace data:image/svg+xml placeholders with your embedded photo base64/data URIs -->
-    <div class="story-track" id="storyTrack">
+      <!-- Replace data:image/svg+xml placeholders with your embedded photo base64/data URIs -->
+      <div class="story-track" id="storyTrack">
         <div class="story-slide">
           <div class="arch-photo-frame">
             <img src="./tanu.png" alt="Our Story memory one" />
@@ -1743,7 +1762,7 @@
           <p class="handwritten-caption">Anu</p>
         </div>
 
-    <!-- <div class="story-slide">
+        <!-- <div class="story-slide">
           <div class="arch-photo-frame">
             <img
               src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><defs><linearGradient id='g3' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%233B0D1D'/><stop offset='100%' stop-color='%23B88940'/></linearGradient></defs><rect width='400' height='500' fill='url(%23g3)'/><circle cx='200' cy='210' r='90' fill='none' stroke='%23FFF9FA' stroke-opacity='0.45' stroke-width='2'/><text x='200' y='215' text-anchor='middle' fill='%23FFF9FA' font-family='Georgia,serif' font-size='22'>Photo 3</text></svg>"
@@ -1765,29 +1784,19 @@
       </div>
     </section> -->
     <div class="section-divider"><span class="label-caps">✦</span></div>
-    <!-- 6. GRAND RECEPTION FEATURE CARD -->
-    <!-- <section id="reception">
-      <div class="reception-card">
-        <div class="reception-inner">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E6C98C" stroke-width="1.6"
-            aria-hidden="true">
-            <path d="M8 2h8l-1.5 7.5a3.5 3.5 0 0 1-5 0L8 2z" />
-            <path d="M12 12.5V21" />
-            <path d="M8 21h8" />
-            <path d="M9.2 6h5.6" />
-          </svg>
-          <div class="label-caps" style="color: var(--gold-light); margin-top: 8px;">Evening Toast</div>
-          <h2 class="reception-title">Reception</h2>
-          <p class="reception-detail">Sunday &amp; 24 January</p>
-          <p class="reception-detail">7PM onwards</p>
-          <p class="reception-detail" style="font-style: italic; color: var(--gold-light);">Mundka Delhi</p>
-          <span class="dress-pill">Kurta &amp; sarees</span>
-        </div>
+    <!-- 6. Personalized Guest Section -->
+    <section id="guestInviteSection" class="guest-invite-section" style="display: none;">
+      <div class="guest-invite-card">
+        <p class="label-caps">Specially Invited</p>
+        <h2 class="section-title">
+          Dear <span id="invitedGuestName" class="notranslate"></span>
+        </h2>
+        <p class="guest-invite-note">
+          We would be honored by your presence as Vikas &amp; Gunja begin their new chapter together.
+        </p>
       </div>
-    </section> -->
-
-    <!-- <div class="section-divider"><span class="label-caps">✦</span></div> -->
-
+      <div class="section-divider"><span class="label-caps">✦</span></div>
+    </section>
     <!-- 7. HOW TO REACH -->
     <section id="how-to-reach">
       <div class="section-title-group">
@@ -2262,6 +2271,42 @@
         layout: google.translate.TranslateElement.InlineLayout.SIMPLE
       }, 'google_translate_element');
     }
+    function formatGuestNameFromHash() {
+      const section = document.getElementById("guestInviteSection");
+      const nameEl = document.getElementById("invitedGuestName");
+      if (!section || !nameEl) return;
+
+      // Read "#manoj" -> "manoj", also handle encoded spaces or hyphens like "rahul-sharma" or "priya%20patel"
+      const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+
+      if (!rawHash) {
+        section.style.display = "none";
+        nameEl.textContent = "";
+        return;
+      }
+
+      // Basic cleanup so only letters, spaces, hyphens, and apostrophes are used
+      const cleaned = rawHash
+        .replace(/[-_]+/g, " ")
+        .replace(/[^\p{L}\s'-]/gu, "")
+        .trim();
+
+      if (!cleaned) {
+        section.style.display = "none";
+        return;
+      }
+
+      const formattedName = cleaned
+        .split(/\s+/)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ");
+
+      nameEl.textContent = formattedName;
+      section.style.display = "block";
+    }
+
+    window.addEventListener("DOMContentLoaded", formatGuestNameFromHash);
+    window.addEventListener("hashchange", formatGuestNameFromHash);
   </script>
   <script type="text/javascript"
     src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
