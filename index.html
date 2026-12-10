@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap"
     rel="stylesheet" />
 
-    <link rel="icon" href="./favicon/favicon.ico" sizes="any" />
+  <link rel="icon" href="./favicon/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png" />
@@ -1233,13 +1233,37 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Hide the Google Translate top banner */
+    .goog-te-banner-frame.skiptranslate,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd {
+      display: none !important;
+    }
+
+    body {
+      top: 0px !important;
+    }
+
+    .translate-widget-right {
+      position: fixed;
+      top: 0px;
+      right: 0px;
+      z-index: 100;
+    }
+
+    @media (max-width: 600px) {
+      .translate-widget-right {
+        top: 0px;
+        right: 0px;
+      }
+    }
   </style>
 </head>
 
 <body>
   <!-- Continuous slow drifting rose petals -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
-
+  <div id="google_translate_element" class="translate-widget-right"></div>
   <!-- 1. 3D COVER BOOK -->
   <div class="cover-stage" id="coverStage" role="dialog" aria-label="Wedding invitation cover">
     <div class="book-3d" id="book3d" onclick="openInvitationBook()">
@@ -2376,6 +2400,8 @@
       }
     }
   </script>
+  <script type="text/javascript"
+    src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 
 </html>
